@@ -1,0 +1,332 @@
+{
+  "info": {
+    "name": "Research Opportunity Portal - Assignment 01",
+    "description": "Run all requests in order. Creates three database rows; updates and closes the first, deletes the third. First two remain for frontend demonstration. Each run creates new rows. All example data is sent to the backend and persisted; the frontend has no hard-coded opportunities.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000"
+    },
+    {
+      "key": "id1",
+      "value": ""
+    },
+    {
+      "key": "id2",
+      "value": ""
+    },
+    {
+      "key": "id3",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Create opportunity 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Urdu Text Classification\",\n  \"description\": \"Investigate methods and evaluate results with faculty supervision.\",\n  \"research_area\": \"Natural Language Processing\",\n  \"faculty_name\": \"Dr. Example Faculty\",\n  \"department\": \"Computer Science\",\n  \"required_skills\": \"Python, NLP\",\n  \"available_positions\": 2,\n  \"application_deadline\": \"2027-12-31\",\n  \"status\": \"Open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id1\", pm.response.json().id);",
+              "pm.test(\"Stored data\", () => { pm.expect(pm.response.json().id).to.be.a(\"number\"); pm.expect(pm.response.json().status).to.eql(\"Open\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Create opportunity 2",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Secure Campus Networks\",\n  \"description\": \"Investigate methods and evaluate results with faculty supervision.\",\n  \"research_area\": \"Network Security\",\n  \"faculty_name\": \"Dr. Example Faculty\",\n  \"department\": \"Computer Science\",\n  \"required_skills\": \"Networking, Wireshark\",\n  \"available_positions\": 2,\n  \"application_deadline\": \"2027-12-31\",\n  \"status\": \"Open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id2\", pm.response.json().id);",
+              "pm.test(\"Stored data\", () => { pm.expect(pm.response.json().id).to.be.a(\"number\"); pm.expect(pm.response.json().status).to.eql(\"Open\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Create opportunity 3",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Plant Disease Detection\",\n  \"description\": \"Investigate methods and evaluate results with faculty supervision.\",\n  \"research_area\": \"Computer Vision\",\n  \"faculty_name\": \"Dr. Example Faculty\",\n  \"department\": \"Computer Science\",\n  \"required_skills\": \"Python, image processing\",\n  \"available_positions\": 2,\n  \"application_deadline\": \"2027-12-31\",\n  \"status\": \"Open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "if (pm.response.code === 201) pm.collectionVariables.set(\"id3\", pm.response.json().id);",
+              "pm.test(\"Stored data\", () => { pm.expect(pm.response.json().id).to.be.a(\"number\"); pm.expect(pm.response.json().status).to.eql(\"Open\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Retrieve all",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Created IDs appear\", () => { const ids=pm.response.json().map(x=>x.id); [\"id1\",\"id2\",\"id3\"].forEach(k=>pm.expect(ids).to.include(Number(pm.collectionVariables.get(k)))); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Retrieve one",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities/{{id1}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Correct ID\", () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get(\"id1\"))));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 - Update opportunity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities/{{id1}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Urdu Text Classification\",\n  \"description\": \"Investigate methods and evaluate results with faculty supervision.\",\n  \"research_area\": \"Natural Language Processing\",\n  \"faculty_name\": \"Dr. Example Faculty\",\n  \"department\": \"Computer Science\",\n  \"required_skills\": \"Python, NLP\",\n  \"available_positions\": 3,\n  \"application_deadline\": \"2027-12-31\",\n  \"status\": \"Open\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Updated positions\", () => pm.expect(pm.response.json().available_positions).to.eql(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 - Close opportunity",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities/{{id1}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Urdu Text Classification\",\n  \"description\": \"Investigate methods and evaluate results with faculty supervision.\",\n  \"research_area\": \"Natural Language Processing\",\n  \"faculty_name\": \"Dr. Example Faculty\",\n  \"department\": \"Computer Science\",\n  \"required_skills\": \"Python, NLP\",\n  \"available_positions\": 3,\n  \"application_deadline\": \"2027-12-31\",\n  \"status\": \"Closed\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Closed\", () => pm.expect(pm.response.json().status).to.eql(\"Closed\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 - Delete opportunity 3",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities/{{id3}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 - Deleted opportunity returns 404",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities/{{id3}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Invalid request returns 400",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/api/opportunities",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "pm.test(\"Validation details\", () => pm.expect(pm.response.json().details).to.have.property(\"description\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
