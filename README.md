@@ -5,7 +5,7 @@ Computer Networks, Assignment 01 — BS AI 5A.
 Name: Bakht Nassar
 Roll No: 22P-9364.
 
-**GitHub Repository: https://github.com/BakhtNassar/research-opportunity-portals**
+**GitHub Repository: https://github.com/BakhtNassar/research-opportunity-portal
 
 ## What this project does
 
